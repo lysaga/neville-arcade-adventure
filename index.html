@@ -35,7 +35,7 @@ const stages=['PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoY
 const names=['FRENCHIE FIGHTER','NEVILLE’S DINNER DASH','SAUSAGE DOG STAIR CLIMB'];
 const frame=document.getElementById('game');
 function fitFrame(){try{const d=frame.contentDocument;if(!d)return;const h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);frame.style.height=(h+8)+'px'}catch(e){frame.style.height='900px'}}
-function chooseGame(i){document.getElementById('home').style.display='none';document.getElementById('gameArea').style.display='block';document.getElementById('gameTitle').textContent=names[i];frame.onload=()=>{fitFrame();requestAnimationFrame(()=>{fitFrame();setTimeout(fitFrame,150)})};frame.srcdoc=stages[i];window.scrollTo(0,0)}
+function chooseGame(i){document.getElementById('home').style.display='none';document.getElementById('gameArea').style.display='block';document.getElementById('gameTitle').textContent=names[i];frame.onload=()=>{fitFrame();requestAnimationFrame(()=>{fitFrame();setTimeout(fitFrame,150)})};frame.srcdoc=decodeStage(stages[i]);window.scrollTo(0,0)}
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>chooseGame(Number(b.dataset.game))));
 document.getElementById('back').addEventListener('click',()=>{frame.srcdoc='';document.getElementById('gameArea').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0)});
 window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='neville-adventure-finished'){document.getElementById('back').textContent='← BACK TO GAME SELECTION';document.getElementById('back').style.display='inline-block'}});
